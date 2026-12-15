@@ -284,68 +284,6 @@
     .stat-row .sk { color: var(--muted); flex-shrink: 0; }
     .stat-row .sv { font-weight: 600; text-align: right; }
 
-    /* ── Form cards — each field is its own card row ──────── */
-    .form-card {
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      border-radius: var(--radius);
-      margin-bottom: 0.75rem;
-      overflow: hidden;       /* clips child border-radius at edges */
-    }
-    .form-row {
-      display: flex;
-      align-items: center;
-      padding: 13px 16px;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .form-row:last-child { border-bottom: none; }
-    .form-row label {
-      flex: 0 0 auto;
-      min-width: 110px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text);
-      letter-spacing: 0;
-    }
-    .form-row input,
-    .form-row select.form-select {
-      flex: 1;
-      border: none;
-      background: transparent;
-      text-align: right;
-      padding: 0;
-      font-size: 15px;
-      color: var(--text);
-      font-family: inherit;
-      width: auto;
-      min-width: 0;
-      -moz-appearance: textfield;
-    }
-    .form-row input::placeholder { color: var(--hint); }
-    .form-row input:focus,
-    .form-row select.form-select:focus { outline: none; }
-    .form-row input[readonly] { color: var(--muted); }
-    .form-row select.form-select {
-      appearance: none; -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23909090' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: left center;
-      padding-left: 18px;
-    }
-    /* Auto-label shown next to price/unit label */
-    .form-row .auto-hint {
-      font-size: 11px; color: var(--hint); margin-left: 4px; font-weight: 400;
-    }
-    /* Save button card — sits below the field group */
-    .form-save-card {
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      border-radius: var(--radius);
-      padding: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-
     /* ── Forms (modal — keep original grid for edit modals) ── */
 
     /* ── Forms ──────────────────────────────────────────── */
@@ -661,7 +599,7 @@
         <div class="field form-full"><label>Date</label><input type="date" id="f-date"></div>
         <div class="field"><label id="lbl-odo">Odometer (km)</label><input type="number" id="f-odo" min="0" placeholder="84210" step="0.1"></div>
         <div class="field"><label id="lbl-litres">Litres filled</label><input type="number" id="f-litres" placeholder="48.5" step="0.01"></div>
-        <div class="field"><label>Total cost ($)</label><input type="number" id="f-total" placeholder="81.36" step="0.01"></div>
+        <div class="field"><label id="lbl-f-cost">Total cost ($)</label><input type="number" id="f-total" placeholder="81.36" step="0.01"></div>
         <div class="field"><label id="lbl-pph">Price / L <span style="font-weight:400;color:var(--hint)">auto</span></label><input type="number" id="f-ppl" placeholder="calculated" step="0.001" readonly=""></div>
         <div class="field form-full"><label>Note (optional)</label><input type="text" id="f-note" placeholder="Highway, winter blend…"></div>
       </div>
@@ -691,8 +629,8 @@
     <div class="card">
       <div class="form-grid">
         <div class="field form-full"><label>Date</label><input type="date" id="o-date"></div>
-        <div class="field"><label>Odometer (km)</label><input type="number" id="o-odo" min="0" placeholder="84210" step="0.1"></div>
-        <div class="field"><label>Cost ($)</label><input type="number" id="o-cost" placeholder="65.00" step="0.01"></div>
+        <div class="field"><label id="lbl-o-odo">Odometer (km)</label><input type="number" id="o-odo" min="0" placeholder="84210" step="0.1"></div>
+        <div class="field"><label id="lbl-o-cost">Cost ($)</label><input type="number" id="o-cost" placeholder="65.00" step="0.01"></div>
         <div class="field"><label>Oil brand / viscosity</label><input type="text" id="o-oil" placeholder="Mobil 1 5W-30"></div>
         <div class="field"><label>Filter brand</label><input type="text" id="o-filter" placeholder="Fram PH3614"></div>
         <div class="field"><label>Next change due (km)</label><input type="number" id="o-next-km" placeholder="89210" step="1"></div>
@@ -742,8 +680,8 @@
             <option>Other</option>
           </select>
         </div>
-        <div class="field"><label>Odometer (km)</label><input type="number" id="mt-odo" min="0" placeholder="84210" step="0.1"></div>
-        <div class="field"><label>Cost ($)</label><input type="number" id="mt-cost" placeholder="120.00" step="0.01"></div>
+        <div class="field"><label id="lbl-mt-odo">Odometer (km)</label><input type="number" id="mt-odo" min="0" placeholder="84210" step="0.1"></div>
+        <div class="field"><label id="lbl-mt-cost">Cost ($)</label><input type="number" id="mt-cost" placeholder="120.00" step="0.01"></div>
         <div class="field form-full"><label>Description / Note</label><input type="text" id="mt-note" placeholder="Replaced front brake pads…"></div>
       </div>
       <button class="btn-primary" onclick="saveMaint()">Save maintenance 🔧</button>
@@ -874,10 +812,10 @@
     <div class="modal-header"><div class="modal-title">Edit fillup</div><button class="modal-close" onclick="closeEditModal()" aria-label="Close">×</button></div>
     <div class="form-grid">
       <div class="field form-full"><label>Date</label><input type="date" id="e-date"></div>
-      <div class="field"><label>Odometer (km)</label><input type="number" id="e-odo" min="0" step="0.1"></div>
+      <div class="field"><label id="lbl-e-odo">Odometer (km)</label><input type="number" id="e-odo" min="0" step="0.1"></div>
       <div class="field"><label>Litres filled</label><input type="number" id="e-litres" step="0.01"></div>
-      <div class="field"><label>Total cost ($)</label><input type="number" id="e-total" step="0.01"></div>
-      <div class="field"><label>Price / L ($)</label><input type="number" id="e-ppl" step="0.001"></div>
+      <div class="field"><label id="lbl-e-cost">Total cost ($)</label><input type="number" id="e-total" step="0.01"></div>
+      <div class="field"><label id="lbl-e-ppl">Price / L ($)</label><input type="number" id="e-ppl" step="0.001"></div>
       <div class="field form-full"><label>Note</label><input type="text" id="e-note"></div>
     </div>
     <div class="modal-actions">
@@ -894,8 +832,8 @@
     <div class="modal-header"><div class="modal-title">Edit oil change</div><button class="modal-close" onclick="closeOilEditModal()" aria-label="Close">×</button></div>
     <div class="form-grid">
       <div class="field form-full"><label>Date</label><input type="date" id="oe-date"></div>
-      <div class="field"><label>Odometer (km)</label><input type="number" id="oe-odo" min="0" step="0.1"></div>
-      <div class="field"><label>Cost ($)</label><input type="number" id="oe-cost" step="0.01"></div>
+      <div class="field"><label id="lbl-oe-odo">Odometer (km)</label><input type="number" id="oe-odo" min="0" step="0.1"></div>
+      <div class="field"><label id="lbl-oe-cost">Cost ($)</label><input type="number" id="oe-cost" step="0.01"></div>
       <div class="field"><label>Oil brand / viscosity</label><input type="text" id="oe-oil"></div>
       <div class="field"><label>Filter brand</label><input type="text" id="oe-filter"></div>
       <div class="field"><label>Next change due (km)</label><input type="number" id="oe-next-km" step="1"></div>
@@ -926,8 +864,8 @@
           <option>Alignment</option><option>Inspection / Registration</option><option>Other</option>
         </select>
       </div>
-      <div class="field"><label>Odometer (km)</label><input type="number" id="me-odo" min="0" step="0.1"></div>
-      <div class="field"><label>Cost ($)</label><input type="number" id="me-cost" step="0.01"></div>
+      <div class="field"><label id="lbl-me-odo">Odometer (km)</label><input type="number" id="me-odo" min="0" step="0.1"></div>
+      <div class="field"><label id="lbl-me-cost">Cost ($)</label><input type="number" id="me-cost" step="0.01"></div>
       <div class="field form-full"><label>Description / Note</label><input type="text" id="me-note"></div>
     </div>
     <div class="modal-actions">
@@ -1113,6 +1051,19 @@
     setPlaceholder('e-odo',    u.oPlaceholder);
     setPlaceholder('o-odo',    u.oPlaceholder);
     setPlaceholder('mt-odo',   u.oPlaceholder);
+    // Cost and odometer labels (forms + edit modals)
+    setText('lbl-f-cost',  'Total cost ('+currSym()+')');
+    setText('lbl-o-odo',   'Odometer ('+u.dist+')');
+    setText('lbl-o-cost',  'Cost ('+currSym()+')');
+    setText('lbl-mt-odo',  'Odometer ('+u.dist+')');
+    setText('lbl-mt-cost', 'Cost ('+currSym()+')');
+    setText('lbl-e-odo',   'Odometer ('+u.dist+')');
+    setText('lbl-e-cost',  'Total cost ('+currSym()+')');
+    setText('lbl-e-ppl',   'Price / '+u.volShort+' ('+currSym()+')');
+    setText('lbl-oe-odo',  'Odometer ('+u.dist+')');
+    setText('lbl-oe-cost', 'Cost ('+currSym()+')');
+    setText('lbl-me-odo',  'Odometer ('+u.dist+')');
+    setText('lbl-me-cost', 'Cost ('+currSym()+')');
     // Section titles with unit references
     setText('cpkm-section-title', 'Cost per '+u.dist);
     setText('oil-km-lbl', u.dist+' until next change');
@@ -1727,8 +1678,6 @@
     document.getElementById('m-spent').innerHTML = currSym()+totalSpent.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
     document.getElementById('m-ppl').innerHTML   = fmtC(avgPPL / U().volFactor);
 
-    // Update lbl-m-kml to reflect current mode
-    setText('lbl-m-kml', useL100() ? 'Avg economy' : 'Avg economy');
 
     // Economy chart — km/L or L/100km depending on mode
     var kmlCount = parseInt(document.getElementById('kml-count').value,10);
@@ -1805,9 +1754,9 @@
       ['Worst tank',             !isNaN(worstKml) ? fmtEff(worstKml,2) : '--'],
       ['Avg fillup size',        fmt(toDisplayVol(totalLitres/raw.length),1)+' '+U().volShort],
       ['Total volume purchased', fmt(toDisplayVol(totalLitres),1)+' '+U().vol],
-      ['Total fuel cost',        '$'+totalSpent.toFixed(2)],
-      ['Total oil change cost',  '$'+oilSpent.toFixed(2)],
-      ['Total maintenance cost', '$'+maintSpent.toFixed(2)],
+      ['Total fuel cost',        currSym()+totalSpent.toFixed(2)],
+      ['Total oil change cost',  currSym()+oilSpent.toFixed(2)],
+      ['Total maintenance cost', currSym()+maintSpent.toFixed(2)],
       ['Oil changes logged',     oilRecs.length],
       ['Maintenance items logged',maintRecs.length],
     ];
@@ -2258,7 +2207,7 @@
       'It looks like you may have missed '+gapCount+' fillup'+(gapCount===1?'':'s')+'.';
     document.getElementById('gap-num').textContent = gapCount;
     document.getElementById('gap-estimate-text').textContent =
-      'Estimated cost: $'+estCost.toFixed(2)+' ('+gapCount+'×  avg $'+(s.avgLitres*s.avgPpl).toFixed(2)+'/fill)';
+      'Estimated cost: '+currSym()+estCost.toFixed(2)+' ('+gapCount+'× avg '+currSym()+(s.avgLitres*s.avgPpl).toFixed(2)+'/fill)';
   }
 
   function adjustGap(delta) {
